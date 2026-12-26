@@ -2146,7 +2146,7 @@ function render(){
   const scope=activeSub||activeCat||(activeGroup!=="All"?activeGroup:"");
   $('metaline').textContent=items.length+" trial"+(items.length!==1?"s":"")+(scope?" · "+scope:"")+(activeResult?" · "+RESULTS[activeResult]:"");
   const all=merged();
-  $('stats').textContent=all.length+" trials · "+(new Set(all.map(t=>t.cat)).size)+" topics · updated Oct 2026";
+  $('stats').textContent=all.length+" trials · "+(new Set(all.map(t=>t.cat)).size)+" topics · updated Dec 2026";
   const list=$('list');
   if(!items.length){list.innerHTML='<div class="none">No trials match. Try clearing a filter or searching a device or population.</div>';return;}
   list.innerHTML=homeCards()+items.map(t=>`
