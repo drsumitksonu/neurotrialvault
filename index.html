@@ -1797,11 +1797,13 @@ function setView(v){view=v;
 let recentYr=2025, updatesSub="recent";
 function renderUpdates(){
   $('metaline').textContent='';
-  const sub=`<div class="rtoggle" style="margin-top:14px"><button class="rbtn ${updatesSub==='recent'?'on':''}" data-sub="recent">🆕 Recently reported</button><button class="rbtn ${updatesSub==='watchlist'?'on':''}" data-sub="watchlist">🔭 Watchlist</button></div>`;
-  $('list').innerHTML=sub+(updatesSub==='recent'?recentBody():watchlistHtml());
+  const sub=`<div class="rtoggle" style="margin-top:14px"><button class="rbtn ${updatesSub==='recent'?'on':''}" data-sub="recent">🆕 Recently reported</button><button class="rbtn ${updatesSub==='watchlist'?'on':''}" data-sub="watchlist">🔭 Watchlist</button><button class="rbtn ${updatesSub==='review'?'on':''}" data-sub="review">📅 2026 in review</button></div>`;
+  $('list').innerHTML=sub+(updatesSub==='review'?reviewBody():updatesSub==='watchlist'?watchlistHtml():recentBody());
   $('list').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{updatesSub=b.dataset.sub;renderUpdates();});
   $('list').querySelectorAll('[data-yr]').forEach(b=>b.onclick=()=>{recentYr=+b.dataset.yr;renderUpdates();});
   $('list').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const t=merged().find(x=>x.id===b.dataset.open);if(t)gotoTrial(t.name);});
+  $('list').querySelectorAll('[data-name]').forEach(b=>b.onclick=()=>gotoTrial(b.dataset.name));
+  $('list').querySelectorAll('[data-guide]').forEach(a=>a.onclick=()=>{setView('guidelines');window.scrollTo({top:0,behavior:'smooth'});});
 }
 function recentBody(){
   const items=merged().filter(t=>(t.year||0)>=recentYr).sort((a,b)=>(b.year||0)-(a.year||0)||a.name.localeCompare(b.name));
@@ -1821,6 +1823,25 @@ function recentBody(){
     </div>`;
   });
   return html;
+}
+function reviewBody(){
+  const chip=n=>`<button class="tl-chip" data-name="${esc(n)}">${esc(n)}</button>`;
+  const names=arr=>`<div class="names" style="margin-top:6px">${arr.filter(trialExists).map(chip).join('')}</div>`;
+  return `<div class="wl-lead">The stroke &amp; neurointervention year in brief — 2026's guideline changes, approvals and practice-changing trials. Tap any trial to open it.</div>
+  <div class="wlcard"><div class="dsec-h">GUIDELINES</div>
+    <div class="wl-q"><div class="wl-lbl">2026 AHA/ASA — SPONTANEOUS ICH</div>Time-based “Code ICH”: SBP 130–140 mmHg within 30–60 min; rapid anticoagulation reversal; new Class 1 minimally invasive evacuation for selected lobar ICH; single-pill triple antihypertensive (TRIDENT) for prevention; andexanet no longer recommended.</div>
+    <div class="wl-q"><div class="wl-lbl">2026 AHA/ASA — ACUTE ISCHAEMIC STROKE</div>Tenecteplase = alteplase ≤4.5 h; extended IV thrombolysis to 9 h (24 h in LVO without EVT) by perfusion mismatch; large-core EVT to ASPECTS 3–10; basilar EVT ≤24 h; MeVO EVT not recommended; first pediatric reperfusion recommendations; a shift to tissue- over time-based selection.</div>
+    <div class="wl-foot"><button class="rbtn" data-guide="1">Open Guidelines →</button></div>
+  </div>
+  <div class="wlcard"><div class="dsec-h">APPROVALS &amp; REGULATORY</div>
+    <div class="wl-q"><div class="wl-lbl">ASUNDEXIAN (SUNHARBO) — FDA APPROVED 9 NOV 2026</div>First factor XIa inhibitor; with antiplatelet therapy for non-cardioembolic stroke / high-risk TIA (NIHSS ≤15); not for AF. Based on OCEANIC-STROKE.</div>
+    <div class="wl-q"><div class="wl-lbl">ANDEXANET ALFA — WITHDRAWN FROM THE US MARKET (DEC 2025)</div>Thrombotic safety signal from ANNEXA-I; 4F-PCC is now the factor-Xa-inhibitor reversal agent.</div>
+    ${names(["OCEANIC-STROKE","ANNEXA-I"])}
+  </div>
+  <div class="wlcard"><div class="dsec-h">PRACTICE-CHANGING TRIALS OF 2026</div>
+    ${names(["OCEANIC-STROKE","ORIENTAL-MeVO","DISTALS","LATE-MT","MILD-MT","CHOICE-2","IAT-TOP","ATTRACTION","BRANT","LAIS","OPTION","T-FLAVOR","ZODIAC","DISCOUNT"])}
+    <div class="gnote" style="margin-top:10px">Already curated in the vault — tap to open. A snapshot, not exhaustive.</div>
+  </div>`;
 }
 function gotoTrial(name){$('q').value=name;query=name.toLowerCase();activeGroup="All";activeCat=null;activeResult=null;buildGroups();buildSubs();buildRes();setView('trials');}
 const GUIDELINES=[
