@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d5f80">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NeuroTrialVault">
 <title>NeuroTrialVault</title>
 <meta name="description" content="A curated reference of landmark and recent stroke and neurointervention clinical trials — thrombectomy, thrombolysis, secondary prevention, intracerebral haemorrhage, aneurysm and more — each with key results and AHA/ASA &amp; ESO guideline context.">
 <meta property="og:type" content="website">
@@ -726,7 +733,7 @@ const SEED=[
  {name:"OCEANIC-STROKE", full:"Asundexian plus Antiplatelet Therapy after Non-cardioembolic Stroke", year:2026, journal:"NEJM", cat:"Anticoagulation", result:"pos", n:12327,
   window:"Secondary prevention", pop:"Recent non-cardioembolic ischaemic stroke or high-risk TIA, on antiplatelet therapy.", intervention:"Asundexian 50 mg once daily, added to standard antiplatelet care", comparator:"Placebo (plus antiplatelet)", primary:"Recurrent ischaemic stroke",
   kr:"Recurrent ischaemic stroke 6.2% vs 8.4% (HR 0.74, 95% CI 0.65–0.84) — 26% relative, 2.2% absolute reduction, without a significant bleeding excess.",
-  take:"Asundexian added to antiplatelet therapy cut recurrent ischemic stroke (6.2% vs 8.4%) without excess major bleeding — the factor XI class's first phase 3 win in secondary prevention. Contrast OCEANIC-AF: the setting decides everything.",
+  take:"Asundexian added to antiplatelet therapy cut recurrent ischemic stroke (6.2% vs 8.4%) without excess major bleeding — the factor XI class's first phase 3 win in secondary prevention, and the basis for FDA approval of asundexian (Sunharbo, Bayer) on 9 Nov 2026: the first factor XIa inhibitor, for non-cardioembolic stroke / high-risk TIA (NIHSS ≤15) with antiplatelet therapy — not for AF. Contrast OCEANIC-AF: the setting decides everything.",
   safety:"ISTH major bleeding 1.9% vs 1.7% (HR 1.10, 95% CI 0.85–1.44; P=.46) — not significantly increased.",
   firstAuthor:"Sharma M", centres:"12,327 randomized (6,162 asundexian vs 6,165 placebo)", doi:"10.1056/NEJMoa2513880"},
 
@@ -1023,7 +1030,7 @@ const SEED=[
  {name:"ANNEXA-I", full:"Andexanet Alfa for Factor Xa Inhibitor–Associated Intracerebral Haemorrhage", year:2024, journal:"NEJM", cat:"Hemorrhagic", result:"pos", n:530,
   window:"Acute ICH on a factor Xa inhibitor", pop:"Intracerebral haemorrhage in patients taking a factor Xa inhibitor (apixaban, rivaroxaban).", intervention:"Andexanet alfa", comparator:"Usual care (mostly PCC)", primary:"Haemostatic efficacy",
   kr:"Better haemostatic control (67% vs 53.1%), but MORE thrombotic events, including ischemic stroke (10.3% vs 5.6%).",
-  take:"Reverses the anticoagulant and limits bleeding — at a real thrombotic cost. A genuine risk-benefit judgement rather than a clean win, and it stopped early on the efficacy signal.", doi:"10.1056/NEJMoa2313040"},
+  take:"Reverses the anticoagulant and limits bleeding — at a real thrombotic cost. That thrombotic signal proved decisive: the FDA flagged it and AstraZeneca withdrew andexanet from the US market (Dec 2025), and the 2026 AHA/ASA ICH guideline makes no recommendation for it — 4F-PCC is now standard for factor-Xa-inhibitor ICH.", doi:"10.1056/NEJMoa2313040"},
 
  {name:"UCAS Japan", full:"Unruptured Cerebral Aneurysm Study of Japan", year:2012, journal:"NEJM", cat:"Aneurysm", result:"obs", n:5720,
   window:"Unruptured aneurysm (natural history)", pop:"Prospectively followed unruptured intracranial aneurysms.", intervention:"Observational cohort", comparator:"—", primary:"Annual rupture risk by size and site",
@@ -1962,8 +1969,8 @@ const GUIDELINES=[
   note:"CONSCIOUS-2 showed that reducing angiographic vasospasm (clazosentan) did not improve clinical outcomes — a key lesson that DCI is more than vasospasm."},
 
  {group:"Haemorrhage", topic:"Spontaneous ICH — acute management",
-  aha:"COR 2a — early intensive BP lowering (toward ~130–140 mmHg) within a goal-directed care bundle; open surgery not routine for supratentorial ICH; minimally invasive evacuation emerging.",
-  ahaSrc:{label:"AHA/ASA ICH 2022",url:"https://doi.org/10.1161/STR.0000000000000407"}, eso:"Recommend careful BP lowering; care bundles improve outcome.", esoSrc:{label:"ESO"},
+  aha:"2026 AHA/ASA ICH guideline (replaces 2022). A time-based ‘Code ICH’ bundle: lower SBP to 130–140 mmHg within 30–60 min for presenting SBP 140–220 (Class 1, ideally started ≤6 h); reverse anticoagulation ≤60 min from arrival; and — new Class 1 — minimally invasive evacuation of selected lobar supratentorial ICH (≈30–80 mL, age <80, GCS 5–14, baseline mRS 0–1) within 24–48 h. Secondary prevention: single-pill triple low-dose antihypertensive (TRIDENT). Routine seizure prophylaxis not recommended.",
+  ahaSrc:{label:"AHA/ASA ICH 2026"}, eso:"Recommend careful BP lowering; care bundles improve outcome.", esoSrc:{label:"ESO"},
   trials:["INTERACT2","ATACH-2","INTERACT3","MISTIE III","ENRICH","STICH I","STICH II","SWITCH"],
   newev:["SWITCH","FASTEST"], newevNote:"SWITCH (decompressive craniectomy for deep ICH) showed a trend to fewer very-poor outcomes that narrowly missed significance (44% vs 58%, P=.057). FASTEST (ultra-early rFVIIa ≤2 h) was stopped for futility — haemostatic therapy still has not improved outcomes."},
  {group:"Haemorrhage", topic:"Anticoagulation after ICH in atrial fibrillation",
@@ -1974,9 +1981,9 @@ const GUIDELINES=[
   trials:["PRESTIGE-AF","ENRICH-AF"],
   newev:["PRESTIGE-AF","ENRICH-AF"], newevNote:"PRESTIGE-AF: a DOAC cut ischaemic stroke sharply but multiplied recurrent ICH, net benefit not significant. ENRICH-AF: edoxaban gave no net benefit and more bleeding in unselected patients. Together they argue against blanket anticoagulation; ASPIRE (in the Watchlist) may refine selection."},
  {group:"Haemorrhage", topic:"ICH — anticoagulant reversal",
-  aha:"Rapid reversal of anticoagulation: VKA → 4-factor PCC + IV vitamin K; dabigatran → idarucizumab; factor Xa inhibitors → andexanet alfa or PCC.",
-  ahaSrc:{label:"AHA/ASA ICH 2022",url:"https://doi.org/10.1161/STR.0000000000000407"},
-  trials:[], newev:["ANNEXA-I"], newevNote:"Post-guideline RCT: andexanet improved haemostatic control in factor-Xa-associated ICH but increased thrombotic events, including ischemic stroke."},
+  aha:"2026 AHA/ASA ICH guideline. Rapid reversal: VKA → 4-factor PCC + IV vitamin K; dabigatran → idarucizumab; factor Xa inhibitors → 4-factor PCC. Andexanet alfa was withdrawn from the US market (Dec 2025, thrombotic safety signal), so the 2026 guideline makes no recommendation for it.",
+  ahaSrc:{label:"AHA/ASA ICH 2026"},
+  trials:[], newev:["ANNEXA-I"], newevNote:"ANNEXA-I: andexanet improved haemostatic control but increased thrombotic events — the signal that led the FDA and AstraZeneca to withdraw andexanet from the US market (Dec 2025). 4F-PCC is now the reversal agent for factor-Xa-inhibitor ICH."},
 {group:"Ischemic stroke — acute", topic:"Blood pressure after thrombectomy",
   aha:"After SUCCESSFUL thrombectomy, avoid intensive SBP lowering: targeting <120 (ENCHANTED2/MT) or <140 (OPTIMAL-BP) worsened outcomes. A moderate, individualized target (roughly ≤180) is preferred pending ongoing trials.",
   ahaSrc:{label:"AHA/ASA 2026 · post-EVT BP RCTs",url:"https://doi.org/10.1161/STR.0000000000000513"}, eso:"Avoid aggressive BP lowering after successful reperfusion.", esoSrc:{label:"ESO"},
@@ -2230,7 +2237,19 @@ function boot(){
   updateCompareBar();
 }
 boot();
-
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){});});}
+  var deferred=null, btn=null;
+  function makeBtn(){ if(btn)return;
+    btn=document.createElement('button'); btn.textContent='Install app'; btn.setAttribute('aria-label','Install NeuroTrialVault');
+    btn.style.cssText='position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;padding:10px 14px;border:none;border-radius:10px;background:#1d5f80;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer';
+    btn.onclick=function(){ if(!deferred)return; deferred.prompt(); deferred.userChoice.finally(function(){deferred=null; if(btn){btn.remove();btn=null;}}); };
+    document.body.appendChild(btn); }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;makeBtn();});
+  window.addEventListener('appinstalled',function(){ if(btn){btn.remove();btn=null;} deferred=null; });
+})();
 </script>
 <!-- Cloudflare Web Analytics (optional, privacy-friendly): add your token and uncomment to enable.
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
