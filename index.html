@@ -2262,6 +2262,8 @@ boot();
 <script>
 (function(){
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){});});}
+  function gc(path,title){ if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:path,title:title,event:true});} else {setTimeout(function(){gc(path,title);},800);} }
+  if((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true){ gc('app-open','Opened installed app'); }
   var deferred=null, btn=null;
   function makeBtn(){ if(btn)return;
     btn=document.createElement('button'); btn.textContent='Install app'; btn.setAttribute('aria-label','Install NeuroTrialVault');
@@ -2269,9 +2271,10 @@ boot();
     btn.onclick=function(){ if(!deferred)return; deferred.prompt(); deferred.userChoice.finally(function(){deferred=null; if(btn){btn.remove();btn=null;}}); };
     document.body.appendChild(btn); }
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;makeBtn();});
-  window.addEventListener('appinstalled',function(){ if(btn){btn.remove();btn=null;} deferred=null; });
+  window.addEventListener('appinstalled',function(){ gc('install','App installed'); if(btn){btn.remove();btn=null;} deferred=null; });
 })();
 </script>
+<script data-goatcounter="https://neurotrialvault.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- Cloudflare Web Analytics (optional, privacy-friendly): add your token and uncomment to enable.
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
 -->
